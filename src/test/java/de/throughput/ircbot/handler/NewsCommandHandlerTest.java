@@ -2,31 +2,28 @@ package de.throughput.ircbot.handler;
 
 import de.throughput.ircbot.api.Command;
 import de.throughput.ircbot.api.CommandEvent;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 import org.pircbotx.hooks.events.MessageEvent;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class NewsCommandHandlerTest {
 
-    private NewsService newsService;
-    private SimpleAiService simpleAiService;
+    private NewsBriefingService briefingService;
     private NewsCommandHandler handler;
 
     @BeforeEach
     void setUp() {
-        newsService = mock(NewsService.class);
-        simpleAiService = mock(SimpleAiService.class);
-        handler = new NewsCommandHandler(newsService, simpleAiService);
+        briefingService = mock(NewsBriefingService.class);
+        handler = new NewsCommandHandler(briefingService);
     }
 
     @Test
@@ -35,19 +32,26 @@ class NewsCommandHandlerTest {
     }
 
     @Test
-    void summarizesNewsForTopic() {
+    void sendsEachBriefingItemOnItsOwnLineForTopic() {
         CommandEvent command = commandEvent("news", Optional.of("health"));
-        when(newsService.getNews()).thenReturn("News source:\nNew treatment succeeds.");
-        when(simpleAiService.query(anyString())).thenReturn("A successful new treatment.");
+        when(briefingService.getBriefing(Optional.of("health"))).thenReturn(List.of("First item.", "Second item."));
 
         assertThat(handler.onCommand(command)).isTrue();
 
-        ArgumentCaptor<String> prompt = ArgumentCaptor.forClass(String.class);
-        verify(simpleAiService).query(prompt.capture());
-        assertThat(prompt.getValue()).contains("News source:");
-        assertThat(prompt.getValue()).contains("Focus on: 'health");
-        verify(newsService).getNews();
-        verify(command.getEvent().getChannel().send()).message("A successful new treatment.");
+        verify(briefingService).getBriefing(Optional.of("health"));
+        verify(command.getEvent().getChannel().send()).message("First item.");
+        verify(command.getEvent().getChannel().send()).message("Second item.");
+    }
+
+    @Test
+    void requestsDefaultBriefingWithoutTopic() {
+        CommandEvent command = commandEvent("news", Optional.empty());
+        when(briefingService.getBriefing(Optional.empty())).thenReturn(List.of("Default briefing."));
+
+        assertThat(handler.onCommand(command)).isTrue();
+
+        verify(briefingService).getBriefing(Optional.empty());
+        verify(command.getEvent().getChannel().send()).message("Default briefing.");
     }
 
     @Test
@@ -65,8 +69,7 @@ class NewsCommandHandlerTest {
     }
 
     private void verifyNoNewsWasRequested() {
-        verify(newsService, never()).getNews();
-        verify(simpleAiService, never()).query(anyString());
+        verifyNoInteractions(briefingService);
     }
 
     private static CommandEvent commandEvent(String commandName, Optional<String> argument) {

@@ -3,42 +3,81 @@
     {
       "title": "BBC World News",
       "political_circle": "Western mainstream",
-      "feed_url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+      "feed_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "category": "general"
     },
     {
       "title": "RT (Russia Today) - World News",
       "political_circle": "Russian state",
-      "feed_url": "https://www.rt.com/rss/news/"
+      "feed_url": "https://www.rt.com/rss/news/",
+      "category": "general"
     },
     {
       "title": "Xinhua News - World",
       "political_circle": "Chinese state",
-      "feed_url": "http://www.xinhuanet.com/english/rss/worldrss.xml"
+      "feed_url": "http://www.xinhuanet.com/english/rss/worldrss.xml",
+      "category": "general"
     },
     {
       "title": "Al Jazeera - World News",
       "political_circle": "Middle Eastern",
-      "feed_url": "https://www.aljazeera.com/xml/rss/all.xml"
+      "feed_url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "category": "general"
     },
     {
       "title": "AllAfrica - Top Headlines",
       "political_circle": "African regional",
-      "feed_url": "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf"
+      "feed_url": "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
+      "category": "general"
     },
     {
       "title": "The Japan Times - World News",
       "political_circle": "Japanese mainstream",
-      "feed_url": "https://www.japantimes.co.jp/feed/"
+      "feed_url": "https://www.japantimes.co.jp/feed/",
+      "category": "general"
     },
     {
       "title": "Times of India - World News",
       "political_circle": "Indian mainstream",
-      "feed_url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"
+      "feed_url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms",
+      "category": "general"
     },
     {
       "title": "MercoPress",
       "political_circle": "South American regional",
-      "feed_url": "https://en.mercopress.com/rss/"
+      "feed_url": "https://en.mercopress.com/rss/",
+      "category": "general"
+    },
+
+    {
+      "title": "BBC World News",
+      "category": "technology",
+      "feed_url": "https://feeds.bbci.co.uk/news/technology/rss.xml"
+    },
+    {
+      "title": "BBC World News",
+      "category": "science",
+      "feed_url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+    },
+    {
+      "title": "BBC World News",
+      "category": "business",
+      "feed_url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+    },
+    {
+      "title": "BBC World News",
+      "category": "health",
+      "feed_url": "https://feeds.bbci.co.uk/news/health/rss.xml"
+    },
+    {
+      "title": "BBC World News",
+      "category": "culture",
+      "feed_url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
+    },
+    {
+      "title": "BBC World News",
+      "category": "sport",
+      "feed_url": "https://feeds.bbci.co.uk/sport/rss.xml"
     }
   ]
 }

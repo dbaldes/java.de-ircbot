@@ -1,0 +1,5 @@
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Atom</title><id>https://example.org/atom</id><updated>2026-12-03T12:00:00Z</updated>
+<entry><title>Atom article</title><id>urn:example:1</id><link href="https://example.org/atom-article"/><published>2026-12-03T11:00:00Z</published><updated>2026-12-03T11:30:00Z</updated><summary>Atom summary</summary></entry>
+<entry><title>Old updated story</title><id>urn:example:2</id><link href="https://example.org/old"/><published>2026-11-01T11:00:00Z</published><updated>2026-12-03T11:30:00Z</updated></entry>
+<entry><title>Updated only</title><id>urn:example:3</id><link href="https://example.org/undated"/><updated>2026-12-03T11:30:00Z</updated></entry>
+</feed>

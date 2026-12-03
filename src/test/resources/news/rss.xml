@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Fixture</title><link>https://example.org</link><description>Fixture news</description>
+<item><title><![CDATA[<b>A new discovery</b> &amp; its implications]]></title><link>https://example.org/story</link><description><![CDATA[<p>Clean <em>summary.</em></p>]]></description><pubDate>Thu, 03 Dec 2026 10:00:00 GMT</pubDate></item>
+</channel></rss>

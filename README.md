@@ -89,7 +89,41 @@ starting letters, e.g. `!cr` instead of `!crypto`. If the short command is ambig
 
 ### news
 - **Usage**: `!news [topic]`
-- **Description**: Shows a short summary of current news, optionally focusing on a topic.
+- **Description**: Shows up to three concrete recent developments in English, each on its own line with why it matters, its source, and publication date (UTC). Optionally focus on a topic, e.g. `!news energy`.
+
+The briefing aims for useful coverage across subjects, not a forced good/bad-news quota.
+Important negative developments are included, but generic crisis roundups and repeated coverage
+of the same event are discouraged. Topic relevance takes priority over subject diversity.
+The model sees only the collected headlines and feed descriptions, not full articles; it is
+instructed to distinguish preliminary research and announcements from demonstrated results.
+Article-ID validation ensures attribution to an input source, not independent fact-checking.
+
+Feeds and subject categories are configured in `src/main/resources/config/rss-feeds.json`.
+Only articles with a publication date within the preceding 48 hours are eligible; undated and
+future-dated items are excluded. Articles are deduplicated and capped per feed and publisher.
+An unavailable feed does not prevent the remaining sources from being used.
+
+The original general-news feeds are retained, with BBC subject feeds added for technology,
+science/environment, business, health, culture, and sport. No German publisher is enabled yet:
+Tagesschau's RSS notice restricts republication, while SPIEGEL's terms restrict AI use. Public
+RSS availability alone is not a licence for AI processing or redistribution; operators should
+check the applicable terms before adding feeds. Publisher references:
+[Tagesschau RSS notice](https://www.tagesschau.de/infoservices/rssfeeds),
+[SPIEGEL terms](https://www.spiegel.de/nutzungsbedingungen), and
+[SPIEGEL syndication terms](https://gruppe.spiegel.de/syndication/anfrage).
+
+`news.cache.path` optionally sets the article cache file. Old plain-text caches are rebuilt.
+Article collections are cached for an hour; the default briefing is cached in memory for up to
+an hour and invalidated when the article collection changes. Topic briefings are generated
+separately and do not replace the default briefing. Malformed or ungrounded model output is
+rejected rather than posted. If too few items qualify, fewer than three are returned.
+
+Offline news tests run with `mvn -Dtest=NewsServiceTest,NewsBriefingServiceTest,NewsCommandHandlerTest,SimpleAiServiceTest test`.
+For an opt-in live feed/cache check without connecting to IRC, run
+`mvn -Dtest=NewsLiveIT -Dnews.live=true test`.
+To also inspect an actual generated briefing, set `OPENAI_API_KEY` in the environment and add
+`-Dnews.live.ai=true`. The AI check is skipped without that environment variable. The SDK also
+honors `OPENAI_BASE_URL` for this manual check; normal bot client configuration is unchanged.
 
 ### remindme
 - **Usage**: `remindme <when>: <text>`
