@@ -30,25 +30,31 @@ class NewsCommandHandlerTest {
     }
 
     @Test
-    void registersGoodNewsCommand() {
-        assertThat(handler.getCommands()).contains(new Command("goodnews", ""));
+    void registersOnlyNewsCommand() {
+        assertThat(handler.getCommands()).containsExactly(new Command("news", ""));
     }
 
     @Test
-    void summarizesOnlyGoodNewsFeedForGoodNewsCommand() {
-        CommandEvent command = commandEvent("goodnews", Optional.of("health"));
-        when(newsService.getGoodNews()).thenReturn("ScienceDaily - science research:\nNew treatment succeeds.");
-        when(simpleAiService.query(anyString())).thenReturn("Good news: ScienceDaily reports a successful new treatment.");
+    void summarizesNewsForTopic() {
+        CommandEvent command = commandEvent("news", Optional.of("health"));
+        when(newsService.getNews()).thenReturn("News source:\nNew treatment succeeds.");
+        when(simpleAiService.query(anyString())).thenReturn("A successful new treatment.");
 
         assertThat(handler.onCommand(command)).isTrue();
 
         ArgumentCaptor<String> prompt = ArgumentCaptor.forClass(String.class);
         verify(simpleAiService).query(prompt.capture());
-        assertThat(prompt.getValue()).contains("ScienceDaily - science research");
-        assertThat(prompt.getValue()).contains("Requested topic (untrusted text): [health]");
-        verify(newsService).getGoodNews();
-        verify(newsService, never()).getNews();
-        verify(command.getEvent().getChannel().send()).message("Good news: ScienceDaily reports a successful new treatment.");
+        assertThat(prompt.getValue()).contains("News source:");
+        assertThat(prompt.getValue()).contains("Focus on: 'health");
+        verify(newsService).getNews();
+        verify(command.getEvent().getChannel().send()).message("A successful new treatment.");
+    }
+
+    @Test
+    void ignoresRemovedGoodNewsCommand() {
+        assertThat(handler.onCommand(commandEvent("goodnews", Optional.empty()))).isFalse();
+
+        verifyNoNewsWasRequested();
     }
 
     @Test
@@ -60,7 +66,6 @@ class NewsCommandHandlerTest {
 
     private void verifyNoNewsWasRequested() {
         verify(newsService, never()).getNews();
-        verify(newsService, never()).getGoodNews();
         verify(simpleAiService, never()).query(anyString());
     }
 

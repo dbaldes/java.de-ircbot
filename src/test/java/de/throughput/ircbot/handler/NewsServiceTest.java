@@ -15,16 +15,16 @@ class NewsServiceTest {
     Path tempDirectory;
 
     @Test
-    void usesSiblingCacheWhenGoodNewsCacheIsNotConfigured() throws IOException {
-        Path goodNewsCache = tempDirectory.resolve("goodnews.cache");
-        Files.writeString(goodNewsCache, "cached good news");
-        NewsService service = new NewsService(tempDirectory.resolve("news.cache").toString(), "");
+    void usesConfiguredNewsCache() throws IOException {
+        Path newsCache = tempDirectory.resolve("news.cache");
+        Files.writeString(newsCache, "cached news");
+        NewsService service = new NewsService(newsCache.toString());
 
-        assertThat(service.getGoodNews()).isEqualTo("cached good news");
+        assertThat(service.getNews()).isEqualTo("cached news");
     }
 
     @Test
     void acceptsMissingCacheConfiguration() {
-        assertThatNoException().isThrownBy(() -> new NewsService(null, null));
+        assertThatNoException().isThrownBy(() -> new NewsService(null));
     }
 }
