@@ -309,7 +309,7 @@ public class ImageCommandHandler implements CommandHandler {
                 "model", imageModelName,
                 "prompt", prompt,
                 "width", 1024,
-                "height", 1024,
+                "height", 768,
                 "steps", 20,
                 "guidance_scale", 3.5,
                 "n", 1,

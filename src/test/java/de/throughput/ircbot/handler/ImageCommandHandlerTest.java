@@ -21,7 +21,7 @@ class ImageCommandHandlerTest {
         assertThat(requestBody).containsEntry("response_format", "base64");
         assertThat(requestBody).containsEntry("steps", 20);
         assertThat(requestBody).containsEntry("width", 1024);
-        assertThat(requestBody).containsEntry("height", 1024);
+        assertThat(requestBody).containsEntry("height", 768);
         assertThat(requestBody).containsEntry("guidance_scale", 3.5);
     }
 }
