@@ -73,7 +73,7 @@ public class ImageCommandHandler implements CommandHandler {
             @Value("${together.apiKey}") String apiKey,
             @Value("${image.saveDirectory}") String imageSaveDirectory,
             @Value("${image.urlPrefix}") String imageUrlPrefix,
-            @Value("${image.model.name:Rundiffusion/Juggernaut-Lightning-Flux}") String imageModelName,
+            @Value("${image.model.name:black-forest-labs/FLUX.2-dev}") String imageModelName,
             @Value("${image.model.cooldown.seconds:100}") long cooldownSeconds) {
         this.simpleAiService = simpleAiService;
         this.apiKey = apiKey;
@@ -309,8 +309,9 @@ public class ImageCommandHandler implements CommandHandler {
                 "model", imageModelName,
                 "prompt", prompt,
                 "width", 1024,
-                "height", 768,
-                "steps", 4,
+                "height", 1024,
+                "steps", 20,
+                "guidance_scale", 3.5,
                 "n", 1,
                 "response_format", "base64"
         );
