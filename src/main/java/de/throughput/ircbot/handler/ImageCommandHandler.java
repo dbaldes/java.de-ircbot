@@ -308,8 +308,8 @@ public class ImageCommandHandler implements CommandHandler {
         return Map.of(
                 "model", imageModelName,
                 "prompt", prompt,
-                "width", 1024,
-                "height", 768,
+                "width", 1280,
+                "height", 960,
                 "steps", 20,
                 "guidance_scale", 3.5,
                 "n", 1,
