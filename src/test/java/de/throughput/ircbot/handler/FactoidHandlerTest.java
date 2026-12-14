@@ -8,7 +8,6 @@ import org.pircbotx.Channel;
 import org.pircbotx.hooks.events.MessageEvent;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-import javax.validation.constraints.NotNull;
 import java.util.Set;
 
 import static org.mockito.Mockito.*;
@@ -82,7 +81,6 @@ class FactoidHandlerTest {
         );
     }
 
-    @NotNull
     private static MessageEvent mockMessageEvent(String message) {
         MessageEvent event = Mockito.mock(MessageEvent.class);
         Channel channel = Mockito.mock(Channel.class);
